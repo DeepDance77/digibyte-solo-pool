@@ -1,0 +1,26 @@
+{
+ "attempts": [
+  {
+   "ip": "127.0.0.1",
+   "outcome": "authorized",
+   "time": 1796117980.968843,
+   "worker": "rig2"
+  },
+  {
+   "ip": "127.0.0.1",
+   "outcome": "connected",
+   "time": 1796117980.9686487
+  },
+  {
+   "ip": "127.0.0.1",
+   "outcome": "authorized",
+   "time": 1796117980.9607232,
+   "worker": "rig1"
+  },
+  {
+   "ip": "127.0.0.1",
+   "outcome": "connected",
+   "time": 1796117980.9603794
+  }
+ ]
+}

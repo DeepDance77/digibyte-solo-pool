@@ -1,0 +1,13 @@
+# Changelog
+
+Format: Keep a Changelog, Versionierung nach SemVer.
+
+## 0.1.0 (2026-12-05)
+Erste Version von **DigiByte Solo Pool** („DeepDance DigiByte Solo Node“). Aufbau wie beim Peercoin- und beim eCash-Pool, angepasst an DigiByte Core 9.26.7:
+- **SHA-256-basierte Node:** Abzeichen „SHA-256-Node“ im Kopf und Hinweis im Reiter Projekt. Der Pool fordert Blockvorlagen ausdrücklich für `sha256d` an (DigiByte hat fünf Algorithmen; ohne Angabe liefert der Core Scrypt), verwirft jede Vorlage eines anderen Algorithmus und lehnt Shares ab, bei denen die Algorithmus-Bits der Blockversion verändert wurden.
+- Standard-Bitcoin-Blockformat (keine Blocksignatur, kein nTime), Transaktionsversion 2, SegWit-Coinbase mit Witness-Commitment, 8 Dezimalstellen (1 DGB = 100.000.000), Coinbase-Wert enthält Transaktionsgebühren.
+- Adressen: `D…` (P2PKH), `S…` und alt `3…` (P2SH), `dgb1…` (Bech32, Witness v0); Taproot-Auszahladressen werden abgelehnt.
+- Node-Anzeige: Difficulty und Hashrate nur für SHA256d (aus `getdifficulty` / `getmininginfo.networkhashesps`).
+- Node-Container: offizielle Core-9.26.7-Binaries (SHA256 geprüft), Ports P2P 12024, RPC 14022 (intern), Stratum 9878, Dashboard 8782.
+- Dashboard zweisprachig (DE/EN), Reiter Projekt, Spendenzeile, Kachel „Beste Difficulty seit letztem Block“.
+- **Geprüft:** Regtest gegen echten digibyted 9.26.7 (Blöcke mit und ohne Transaktionen angenommen, Coinbase-Wert inkl. Gebühren korrekt). **Nicht geprüft:** Mainnet, Docker-Bau, Raspberry Pi, Umbrel/5tratumOS.

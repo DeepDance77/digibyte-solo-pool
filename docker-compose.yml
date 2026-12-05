@@ -1,0 +1,75 @@
+# DigiByte Solo Pool: Node + Pool (Stratum + Dashboard). Start:  cp .env.example .env && docker compose up -d
+# Das Dashboard erreichst du unter http://<IP-des-Geraets>:8782 (kein Passwort).
+# NICHT AUSGEFUEHRT in der Entwicklungsumgebung (kein Docker-Daemon). Die Datei ist mit `docker compose config` auf Gueltigkeit geprueft.
+name: digibyte-solo-pool
+
+x-logging: &logging
+  driver: json-file
+  options: { max-size: "10m", max-file: "3" }
+
+services:
+  node:
+    build:
+      context: ./digibyte-node
+      args:
+        DIGIBYTE_URL_AMD64: ${DIGIBYTE_URL_AMD64:-}
+        DIGIBYTE_SHA256_AMD64: ${DIGIBYTE_SHA256_AMD64:-}
+        DIGIBYTE_URL_ARM64: ${DIGIBYTE_URL_ARM64:-}
+        DIGIBYTE_SHA256_ARM64: ${DIGIBYTE_SHA256_ARM64:-}
+    image: ${NODE_IMAGE:-digibyte-solo-pool-node:local}
+    restart: unless-stopped
+    stop_grace_period: 120s          # die Node schreibt beim Beenden ihren Zustand; abgebrochene Beendigung kostet Zeit beim naechsten Start
+    environment:
+      DIGIBYTE_NETWORK: ${DIGIBYTE_NETWORK:-main}
+      DBCACHE_MB: ${DBCACHE_MB:-300}
+      MAX_CONNECTIONS: ${MAX_CONNECTIONS:-40}
+      PRUNE_MB: ${PRUNE_MB:-0}
+    volumes:
+      - node-data:/data
+      - secrets:/secrets
+    ports:
+      - "${P2P_PORT:-12024}:12024"     # nur P2P. Der RPC-Port 14022 wird NIE veroeffentlicht.
+    networks: [internal, edge]
+    mem_limit: ${NODE_MEM_LIMIT:-2g}
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    logging: *logging
+
+  pool:
+    build:
+      context: .
+    image: ${POOL_IMAGE:-digibyte-solo-pool:local}
+    restart: unless-stopped
+    stop_grace_period: 30s           # laufende Block-Einreichungen duerfen fertig werden
+    depends_on:
+      node:
+        condition: service_started   # der Pool wartet selbst auf die RPC-Zugangsdaten der Node
+    environment:
+      NODE_HOST: node
+      LOG_LEVEL: ${LOG_LEVEL:-INFO}
+      TRUST_PROXY: ${TRUST_PROXY:-0}
+      POOL_HOST: ${POOL_HOST:-}
+      PUBLIC_STRATUM_PORT: ${STRATUM_PORT:-9878}
+    volumes:
+      - pool-data:/data
+      - secrets:/secrets
+    ports:
+      - "${STRATUM_PORT:-9878}:9878"      # Miner (der Port im Container bleibt 9878, siehe docs/15-docker.md)
+      - "${DASHBOARD_PORT:-8782}:8782"    # Dashboard (kein Passwort: nur im Heimnetz betreiben)
+    networks: [internal, edge]
+    mem_limit: ${POOL_MEM_LIMIT:-512m}
+    read_only: true
+    tmpfs: ["/tmp"]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    logging: *logging
+
+networks:
+  internal:
+    internal: true                   # kein Weg nach aussen: hier laeuft der RPC zwischen Pool und Node
+  edge: {}                           # Weg nach aussen: P2P der Node und die veroeffentlichten Ports
+
+volumes:
+  node-data: {}
+  pool-data: {}
+  secrets: {}

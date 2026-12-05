@@ -1,0 +1,43 @@
+manifestVersion: 1
+id: ppc-solo-digibyte
+category: altcoin
+name: DigiByte Solo Pool
+version: "__VERSION__"
+tagline: DigiByte full node with your own solo mining pool
+description: >-
+  DigiByte Solo Pool runs a DigiByte Core full node and a Stratum V1 solo mining pool for SHA256d miners
+  (Bitaxe, NerdAxe, Antminer, Whatsminer, CGMiner and others) in a single app.
+
+
+  This is real solo mining: there is no pool fee and no shared payout. If one of your miners finds a valid block, the
+  block reward goes straight to the DigiByte address you enter in the dashboard. The app never asks for or stores private keys.
+
+
+  Miner connection:
+    - URL: `stratum+tcp://<your-device-ip>:9878`
+    - Username: `<your DGB address (D…, S… or dgb1…)>.<worker name>`
+    - Password: anything (e.g. `x`)
+
+
+  Notes:
+    - The node needs to download and verify the whole DigiByte blockchain first. This takes many hours up to days.
+    - The pool hands out work only after the node is synchronized and a payout address is set.
+    - Open the dashboard through the device IP address so the dashboard shows the right miner address.
+    - The dashboard has no password. Only use it inside your home network and never expose its port to the internet.
+    - SHA-256 based node: the pool serves the SHA256d algorithm only (DigiByte has five mining algorithms). Your miner must support SHA256d.
+    - Status: new software. Block finding was verified in regtest against a real DigiByte Core 9.26.7; a mainnet test has not been done yet and is documented in the repository. Check the release notes before you rely on it.
+developer: DigiByte Solo Pool contributors
+website: https://github.com/__GITHUB_OWNER__/digibyte-solo-pool
+repo: https://github.com/__GITHUB_OWNER__/digibyte-solo-pool
+support: https://github.com/__GITHUB_OWNER__/digibyte-solo-pool/issues
+submitter: DigiByte Solo Pool contributors
+submission: https://github.com/__GITHUB_OWNER__/digibyte-solo-pool
+dependencies: []
+port: 8782
+icon: https://raw.githubusercontent.com/__GITHUB_OWNER__/__STORE_REPO__/main/ppc-solo-digibyte/icon.svg
+gallery: []
+path: ""
+defaultUsername: ""
+defaultPassword: ""
+releaseNotes: >-
+  See the project changelog: https://github.com/__GITHUB_OWNER__/digibyte-solo-pool/blob/main/CHANGELOG.md

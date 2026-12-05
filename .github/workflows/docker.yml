@@ -15,7 +15,7 @@ jobs:
       - uses: docker/setup-qemu-action@v3
       - uses: docker/setup-buildx-action@v3
       - name: Pool-Image (amd64 + arm64), ohne Veroeffentlichung
-        uses: docker/build-push-action@v6
+        uses: docker/build-push-action@v7
         with:
           context: .
           platforms: linux/amd64,linux/arm64
@@ -23,7 +23,7 @@ jobs:
           cache-from: type=gha
           cache-to: type=gha,mode=max
       - name: Node-Image
-        uses: docker/build-push-action@v6
+        uses: docker/build-push-action@v7
         with:
           context: digibyte-node
           platforms: linux/amd64,linux/arm64

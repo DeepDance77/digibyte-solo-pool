@@ -2,6 +2,9 @@
 
 Format: Keep a Changelog, Versionierung nach SemVer.
 
+## 0.1.1
+- Neues Icon je Coin (Farbverlauf, eigene Farbe); Tab-Symbol des Dashboards ist jetzt dasselbe wie das Icon im App Store. Keine Funktionsänderung.
+
 ## 0.1.0 (2026-12-05)
 Erste Version von **DigiByte Solo Pool** („DeepDance DigiByte Solo Node“). Aufbau wie beim Peercoin- und beim eCash-Pool, angepasst an DigiByte Core 9.26.7:
 - **SHA-256-basierte Node:** Abzeichen „SHA-256-Node“ im Kopf und Hinweis im Reiter Projekt. Der Pool fordert Blockvorlagen ausdrücklich für `sha256d` an (DigiByte hat fünf Algorithmen; ohne Angabe liefert der Core Scrypt), verwirft jede Vorlage eines anderen Algorithmus und lehnt Shares ab, bei denen die Algorithmus-Bits der Blockversion verändert wurden.

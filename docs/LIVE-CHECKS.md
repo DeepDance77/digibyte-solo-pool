@@ -7,6 +7,12 @@
 - [x] Adresse `DAzY8UGC…` per `validateaddress` (Mainnet) geprüft.
 Einschränkung: Regtest mit minimaler Difficulty. Das beweist Blockbau und Einreichung, nicht Mainnet-Betrieb.
 
+## Im Mainnet gemeldet (Betreiber, Stand 2026-12-13)
+- [x] **Echter Blockfund im Mainnet mit einem echten Miner, Auszahlung an die eingetragene Adresse erhalten.** Quelle: Meldung des Betreibers im Chat, **ohne Blockhash, Höhe oder Foto**; von uns nicht nachgeprüft. Damit gilt für DigiByte: Pool, Stratum, Blockbau, Annahme durch die Mainnet-Node und Coinbase-Auszahlung haben mindestens einmal funktioniert. Es ist **ein** Block, kein Dauertest.
+- Dadurch sinngemäß mit erledigt (ohne Messwerte): Mainnet-Betrieb der Node, Miner-Anbindung, Reife des Blocks bis zur Auszahlung.
+- Weiterhin nicht belegt: Reorg-Verhalten, genaue Zahl der Bestätigungen bis zur Reife, Langzeitbetrieb, Verhalten bei Node-Neustarts.
+- Der Eintrag gilt nur für DigiByte, nicht für die anderen Pools.
+
 ## Offen (nur mit deiner Hardware möglich)
 - [ ] Docker-Image bauen (CI): Node-Image lädt die Binaries per Hash-Prüfung. Die Dateinamen `digibyte-9.26.7-<arch>-linux-gnu.tar.gz` sind nach früheren Releases abgeleitet; bei 404 bitte melden.
 - [ ] `digibyted` 9.26.7 auf dem Raspberry Pi 5 (arm64, 16-KB-Seiten) starten: läuft die Node stabil? Danach: `docker exec <node> digibyte-cli getnetworkinfo | grep -E "version|subversion"`.

@@ -28,7 +28,7 @@ from .ws import Hub
 
 def build_csp(frame_ancestors_extra: str = "") -> str:
     """Content-Security-Policy fuer die ausgelieferten Dateien. Kein fuehrendes/folgendes Leerzeichen: h11 (uvicorn) lehnt
-    solche Header-Werte mit "Illegal header value" ab (auf dem Pi gemessen, Version 0.1.2: alle Seiten lieferten Fehler 500)."""
+    solche Header-Werte mit "Illegal header value" ab (auf dem Pi gemessen, Version 0.1.3: alle Seiten lieferten Fehler 500)."""
     ancestors = ("'self' " + (frame_ancestors_extra or "").strip()).strip()
     return ("default-src 'self'; connect-src 'self' ws: wss:; img-src 'self' data:; style-src 'self' 'unsafe-inline'; "
             f"frame-ancestors {ancestors}")

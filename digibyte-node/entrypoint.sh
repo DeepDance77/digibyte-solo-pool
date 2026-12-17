@@ -20,6 +20,18 @@ DBCACHE_MB="${DBCACHE_MB:-300}"
 MAX_CONNECTIONS="${MAX_CONNECTIONS:-40}"
 PRUNE_MB="${PRUNE_MB:-0}"
 
+# Vom Dashboard (Einstellungen) geaenderte Werte: <secrets>/node-tuning.env ueberschreibt die Werte aus dem Compose. Es werden nur
+# die drei bekannten Schluessel gelesen, und nur reine Zahlen (sonst gilt der Wert aus dem Compose).
+TUNING="${SECRETS_DIR:-/secrets}/node-tuning.env"
+if [ -f "$TUNING" ]; then
+  while IFS='=' read -r k v; do
+    case "$k" in
+      DBCACHE_MB|MAX_CONNECTIONS|PRUNE_MB)
+        case "$v" in ''|*[!0-9]*) echo "node-tuning.env: ignoriere $k (keine Zahl)" ;; *) eval "$k=\$v" ;; esac ;;
+    esac
+  done < "$TUNING"
+fi
+
 case "$NETWORK" in
   main) NETFLAG="" ;;
   test) NETFLAG="-testnet" ;;

@@ -9,8 +9,12 @@ Eigene DigiByte Full Node mit Stratum-V1-Solo-Mining-Pool für Raspberry Pi 5 (A
 - Dashboard (React): Übersicht, Miner, Blöcke, Diagnose, Verbindung, Einstellungen.
 - Keine privaten Schlüssel im Pool: Auszahlung per Coinbase direkt an **deine** Adresse.
 
-## Status: neu, nur im Regtest gegen echten Core geprüft
-Der Pool ist gegen die **echte DigiByte-Core-9.26.7-Node im Regtest** gelaufen: SHA256d-Blöcke (auch mit Transaktionen und Gebühren) wurden vom Core angenommen, die Auszahlung stimmte (`scripts/regtest_e2e.py`). **Nicht gelaufen:** Mainnet-Test, Docker-Bau, Raspberry Pi 5, umbrelOS, 5tratumOS, GitHub-Workflows. Die Regtest-Difficulty ist minimal; ein Block im Mainnet ist mit kleiner Hashrate extrem unwahrscheinlich (siehe unten). Der Pool ist **nicht als produktionsreif freigegeben**. Offene Prüfungen: [`docs/LIVE-CHECKS.md`](docs/LIVE-CHECKS.md).
+## Status: im Mainnet erprobt (1 Block gemeldet), nicht produktionsreif freigegeben
+- **Regtest gegen die echte DigiByte-Core-9.26.7-Node:** SHA256d-Blöcke (auch mit Transaktionen und Gebühren) wurden vom Core angenommen, die Auszahlung stimmte (`scripts/regtest_e2e.py`).
+- **Mainnet (Meldung des Betreibers, nicht nachgeprüft):** Mit einem echten Miner wurde ein Block gefunden, die Belohnung kam an der eingetragenen DigiByte-Adresse an. Es gibt dazu **keinen** veröffentlichten Blockhash und keine Höhe; es ist **ein** Block, kein Dauertest.
+- **Nicht belegt:** Dauerbetrieb über mehrere Tage, Neustarts und Node im Rückstand unter Last, mehrere parallele Miner, andere Hardware als die des Betreibers.
+
+Der Pool ist deshalb weiterhin **nicht als produktionsreif freigegeben**. Einzelheiten und offene Prüfungen: [`docs/LIVE-CHECKS.md`](docs/LIVE-CHECKS.md).
 
 **Realistische Erwartung:** DigiByte erzeugt alle 15 Sekunden einen Block, verteilt auf fünf Algorithmen. Mit einem einzelnen Heim-Miner (Bitaxe, NerdAxe) ist die Chance auf einen SHA256d-Block trotzdem sehr gering. Solo-Mining ist ein Lotteriespiel.
 
